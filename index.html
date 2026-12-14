@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SOLARA — Cold-Pressed Botanical Elixirs | Zero-Sugar Sparkling Adaptogens</title>
+  <meta
+    name="description"
+    content="SOLARA crafts zero-sugar, cold-pressed organic fruit and adaptogen sparkling elixirs in 330ml sleek aluminum cans. Explore all four botanical formulations in real-time 3D."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <!-- Ambient editorial wash -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <!-- Fixed Swiss-Editorial Header -->
+  <header class="site-header">
+    <a href="#hero" class="brand-lockup" aria-label="SOLARA Home">
+      <span class="brand-wordmark">SOLARA</span>
+      <span class="brand-sub mono">BOTANICAL LABS · 330ML</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <a href="#hero"><span class="mono">01</span> Elixirs</a>
+      <a href="#botanicals"><span class="mono">02</span> Botanicals</a>
+      <a href="#lab"><span class="mono">03</span> Sugar Lab</a>
+      <a href="#pack-builder"><span class="mono">04</span> 12-Pack</a>
+    </nav>
+
+    <button type="button" id="open-drawer-nav" class="bag-pill">
+      <span class="bag-dot" aria-hidden="true"></span>
+      <span>12-Pack</span>
+      <span id="nav-pack-count" class="mono">3/12</span>
+    </button>
+  </header>
+
+  <!-- Interactive 3D WebGL Studio Stage -->
+  <div class="stage-wrapper" id="stage-wrapper">
+    <canvas id="solara-canvas" aria-label="Interactive 3D SOLARA Elixir Can"></canvas>
+    <div class="stage-hud">
+      <span class="hud-chip mono">
+        <span class="hud-pulse" aria-hidden="true"></span>
+        DRAG 360° TO INSPECT
+      </span>
+      <button type="button" id="hud-crack-btn" class="hud-crack-btn mono">
+        CRACK OPEN CAN
+      </button>
+    </div>
+  </div>
+
+  <!-- Scroll-Choreographed Editorial Content -->
+  <main class="editorial-main">
+    <!-- SECTION 01: HERO -->
+    <section id="hero" class="editorial-section section-hero" data-section="hero">
+      <div class="editorial-column left">
+        <div class="editorial-card hero-card">
+          <div class="meta-row mono">
+            <span id="hero-batch">SLR-01 · ETNA HARVEST</span>
+            <span class="meta-divider">/</span>
+            <span>ZERO ADDED SUGAR</span>
+          </div>
+
+          <h1 class="hero-title">
+            Cold-Pressed <br />
+            <em>Botanical Alchemy.</em>
+          </h1>
+
+          <p id="hero-subtitle" class="hero-lead">
+            Cold-pressed Sicilian Moro blood orange paired with aromatic Kochi yuzu oil and sun-cured Japanese L-theanine for calm, alert clarity.
+          </p>
+
+          <!-- 4 Signature Flavor Morph Controls -->
+          <div class="flavor-picker" role="group" aria-label="Select Elixir Flavor">
+            <div class="picker-label mono">SELECT FORMULATION</div>
+            <div id="flavor-buttons" class="flavor-grid"></div>
+          </div>
+
+          <!-- Primary CTA & Interactive Can Trigger -->
+          <div class="hero-actions">
+            <button type="button" id="hero-crack-btn" class="btn-secondary">
+              <span class="btn-icon" aria-hidden="true">✦</span>
+              <span id="hero-crack-label">Crack Open Can</span>
+            </button>
+            <button type="button" id="hero-build-btn" class="btn-primary">
+              <span>Build Your 12-Pack</span>
+              <span class="mono">$46</span>
+            </button>
+          </div>
+
+          <!-- Clinical Telemetry Strip -->
+          <dl class="telemetry-strip mono">
+            <div>
+              <dt>SUGAR</dt>
+              <dd id="spec-sugar">0g</dd>
+            </div>
+            <div>
+              <dt>ENERGY</dt>
+              <dd id="spec-calories">15 KCAL</dd>
+            </div>
+            <div>
+              <dt>ACTIVE DOSE</dt>
+              <dd id="spec-adaptogen">150MG L-THEANINE</dd>
+            </div>
+            <div>
+              <dt>VESSEL</dt>
+              <dd>330ML ALU</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: BOTANICAL INGREDIENTS -->
+    <section id="botanicals" class="editorial-section section-botanicals" data-section="botanicals">
+      <div class="editorial-column right">
+        <div class="editorial-card glass-panel">
+          <div class="section-tag mono">02 · PROVENANCE &amp; EXTRACTION</div>
+          <h2 id="botanical-title" class="section-title">
+            Single-Origin Cold Press
+          </h2>
+          <p id="botanical-origin" class="origin-line">
+            Mount Etna Foothills, Sicily &amp; Kochi Prefecture, Japan
+          </p>
+
+          <div id="tasting-notes" class="tasting-row"></div>
+
+          <div class="formula-block">
+            <div class="formula-header mono">
+              <span>ACTIVE FORMULA MATRIX</span>
+              <span id="formula-batch">SLR-01</span>
+            </div>
+            <ul id="ingredient-list" class="ingredient-list"></ul>
+          </div>
+
+          <div class="cycle-controls">
+            <button type="button" id="prev-flavor-btn" class="btn-ghost mono">← PREV FLAVOR</button>
+            <button type="button" id="next-flavor-btn" class="btn-ghost mono">NEXT FLAVOR →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: ZERO-SUGAR LAB COMPARISON -->
+    <section id="lab" class="editorial-section section-lab" data-section="lab">
+      <div class="editorial-column left">
+        <div class="editorial-card glass-panel">
+          <div class="section-tag mono">03 · ZERO-SUGAR LAB BENCHMARK</div>
+          <h2 class="section-title">
+            Pure Effervescence.<br /><em>Zero Glycemic Tax.</em>
+          </h2>
+          <p class="section-copy">
+            Conventional craft sodas pack up to 39g of cane syrup per can. SOLARA pairs cold-pressed fruit distillates with clinical-grade adaptogens at zero added sugar.
+          </p>
+
+          <!-- Side-by-Side Lab Comparison -->
+          <div class="comparison-table mono">
+            <div class="comp-col muted-col">
+              <div class="comp-head">LEGACY SODA</div>
+              <div class="comp-metric">39g <span>Sugar</span></div>
+              <div class="comp-metric">150 <span>kcal</span></div>
+              <div class="comp-metric">+68 <span>Glycemic Load</span></div>
+            </div>
+            <div class="comp-col active-col">
+              <div class="comp-head">SOLARA ELIXIR</div>
+              <div class="comp-metric">0g <span>Sugar</span></div>
+              <div class="comp-metric"><span id="lab-cal">15</span> <span>kcal</span></div>
+              <div class="comp-metric">0 <span>Insulin Spike</span></div>
+            </div>
+          </div>
+
+          <!-- Interactive Sugar & Calorie Savings Slider -->
+          <div class="savings-calculator">
+            <div class="calc-top">
+              <label for="cans-slider" class="calc-label">
+                Weekly Ritual: <strong id="slider-cans-label" class="mono">7 cans / week</strong>
+              </label>
+              <span class="mono calc-badge">52-WEEK IMPACT</span>
+            </div>
+            <input
+              id="cans-slider"
+              type="range"
+              min="1"
+              max="21"
+              value="7"
+              class="swiss-slider"
+              aria-label="Cans consumed per week"
+            />
+            <div class="slider-ticks mono">
+              <span>1 / wk</span>
+              <span>7 / wk</span>
+              <span>14 / wk</span>
+              <span>21 / wk</span>
+            </div>
+
+            <div class="savings-grid">
+              <div class="saving-box">
+                <div class="saving-k mono">ANNUAL SUGAR AVOIDED</div>
+                <div id="save-sugar-kg" class="saving-v mono">14.2 kg</div>
+                <div id="save-sugar-cubes" class="saving-sub">≈ 3,549 sugar cubes skipped</div>
+              </div>
+              <div class="saving-box">
+                <div class="saving-k mono">CALORIES SAVED / YR</div>
+                <div id="save-kcal" class="saving-v mono">49,140</div>
+                <div id="save-adaptogens" class="saving-sub">54.6g clean adaptogens gained</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: BUILD YOUR 12-PACK -->
+    <section id="pack-builder" class="editorial-section section-pack" data-section="pack">
+      <div class="editorial-column center-wide">
+        <div class="editorial-card pack-anchor-card">
+          <div class="pack-anchor-top">
+            <div>
+              <div class="section-tag mono">04 · DIRECT COLD-CHAIN DISPATCH</div>
+              <h2 class="section-title">Curate Your 12-Pack</h2>
+              <p class="section-copy">
+                Mix any combination of our four cold-pressed botanical formulations. Chilled, recyclable aluminum shipped carbon-neutral within 48 hours.
+              </p>
+            </div>
+            <div class="pricing-callout">
+              <div class="price-tag mono">$46 <span class="price-strike">$54</span></div>
+              <div class="price-note mono">SUBSCRIBE &amp; SAVE 15% · FREE SHIPPING</div>
+            </div>
+          </div>
+
+          <div class="preset-grid">
+            <button type="button" class="preset-card" data-preset="flight">
+              <span class="preset-tag mono">MOST POPULAR</span>
+              <h3>The Discovery Flight</h3>
+              <p>3 cans of every SOLARA formulation (12 total).</p>
+              <span class="preset-cta mono">LOAD FLIGHT →</span>
+            </button>
+
+            <button type="button" class="preset-card" data-preset="sun">
+              <span class="preset-tag mono">MORNING &amp; FOCUS</span>
+              <h3>Citrus &amp; Shade Reserve</h3>
+              <p>6× Blood Orange Yuzu + 6× Matcha Mint Lime.</p>
+              <span class="preset-cta mono">LOAD RESERVE →</span>
+            </button>
+
+            <button type="button" class="preset-card" data-preset="custom">
+              <span class="preset-tag mono">BESPOKE BOX</span>
+              <h3>Custom 12-Can Allocation</h3>
+              <p>Dial exact counts per flavor in our slide-over studio drawer.</p>
+              <span class="preset-cta mono">OPEN BUILDER →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="brand-wordmark">SOLARA</span>
+      <span class="mono footer-meta">COLD-PRESSED BOTANICAL ELIXIRS · ZERO SUGAR · 330ML</span>
+    </div>
+  </footer>
+
+  <!-- Slide-Over 12-Pack Custom Box Builder Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside
+    id="pack-drawer"
+    class="pack-drawer"
+    aria-label="12-Pack Custom Box Builder"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <div>
+        <div class="mono drawer-eyebrow">BESPOKE CASE BUILDER</div>
+        <h2 class="drawer-title">Your 12-Pack Box</h2>
+      </div>
+      <button type="button" id="close-drawer-btn" class="close-btn" aria-label="Close 12-Pack Builder">
+        ✕
+      </button>
+    </div>
+
+    <!-- 12-Slot Visual Progress Bar -->
+    <div class="pack-progress-wrap">
+      <div class="pack-progress-meta mono">
+        <span id="drawer-slot-label">3 / 12 CANS SELECTED</span>
+        <span id="drawer-remaining-label">ADD 9 MORE</span>
+      </div>
+      <div id="pack-slots-bar" class="pack-slots-bar" aria-hidden="true"></div>
+      <div class="quick-fill-row mono">
+        <button type="button" id="fill-flight-btn" class="mini-action">3×4 DISCOVERY</button>
+        <button type="button" id="fill-rest-btn" class="mini-action">AUTO-FILL REST</button>
+        <button type="button" id="clear-pack-btn" class="mini-action">CLEAR</button>
+      </div>
+    </div>
+
+    <!-- Flavor Quantity Rows -->
+    <div id="drawer-flavor-list" class="drawer-flavor-list"></div>
+
+    <!-- Cadence + Instant Price Calculation -->
+    <div class="drawer-footer">
+      <div class="cadence-toggle" role="radiogroup" aria-label="Purchase Frequency">
+        <button type="button" id="cadence-sub" class="cadence-btn active" data-cadence="subscribe">
+          <div>
+            <strong>Subscribe &amp; Save 15%</strong>
+            <span class="mono">FREE COLD-CHAIN SHIPPING</span>
+          </div>
+          <span class="mono cadence-price">$46</span>
+        </button>
+        <button type="button" id="cadence-once" class="cadence-btn" data-cadence="onetime">
+          <div>
+            <strong>One-Time Case</strong>
+            <span class="mono">STANDARD DISPATCH</span>
+          </div>
+          <span class="mono cadence-price">$54</span>
+        </button>
+      </div>
+
+      <div class="summary-line mono">
+        <span>PER CAN</span>
+        <span id="drawer-unit-price">$3.83 / CAN</span>
+      </div>
+      <div class="summary-line total-line">
+        <span>Case Total (12 Cans)</span>
+        <strong id="drawer-total-price" class="mono">$46.00</strong>
+      </div>
+
+      <button type="button" id="checkout-btn" class="btn-primary checkout-btn">
+        Reserve 12-Pack — $46.00
+      </button>
+      <div id="checkout-feedback" class="checkout-feedback" hidden></div>
+    </div>
+  </aside>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
